@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلة التسوق</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🛒 سلة التسوق</h1>
+</header>
+
+<div class="details">
+
+<h2>المنتجات المضافة</h2>
+
+<ul id="cartItems"></ul>
+
+<h3 id="totalPrice">المجموع: $0</h3>
+
+<button onclick="clearCart()">تفريغ السلة</button>
+<br><br>
+
+<button onclick="checkout()">إتمام الشراء</button>
+
+<br><br>
+
+<a href="index.html">
+<button>العودة للمتجر</button>
+</a>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartItems = document.getElementById("cartItems");
+
+let total = 0;
+
+cart.forEach(item => {
+
+let li = document.createElement("li");
+
+li.textContent = item.name + " - $" + item.price;
+
+cartItems.appendChild(li);
+
+total += item.price;
+
+});
+
+document.getElementById("totalPrice").textContent =
+"المجموع: $" + total;
+
+function clearCart(){
+
+localStorage.removeItem("cart");
+
+location.reload();
+
+}
+
+</script>
+function checkout(){
+
+if(cart.length === 0){
+
+alert("السلة فارغة!");
+
+return;
+
+}
+
+alert("✅ تمت عملية الشراء بنجاح");
+
+localStorage.removeItem("cart");
+
+window.location.href = "index.html";
+
+}
+
+</body>
+</html>
